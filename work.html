@@ -1,6 +1,6 @@
 ---
 title: "My Work — Sameer Devipur"
-description: "Research notes from Sameer Devipur on lithium-ion battery thermal runaway, spectroscopy, and laser-based gas diagnostics."
+description: "Sameer Devipur explains how heat builds inside a failing lithium-ion battery and how the light missing from a laser beam can reveal which gases escape."
 root: ""
 nav: "work"
 og_type: "website"
@@ -23,18 +23,22 @@ og_type: "website"
         <h1>My Work</h1>
 
         <p>
-          My work sits at the uncomfortable but fascinating edge where energy storage stops behaving
-          politely. I am a PhD student in Physics working on thermal runaway in lithium-ion
-          batteries, a failure process in which a battery transitions from a controlled
-          electrochemical device into a rapidly evolving chemical reactor.
+          How do you tell two invisible gases apart while they’re rushing out of a failing battery?
+          Shine a laser through them and look for the light that goes missing. I’m a physics PhD
+          student at Lund University, and I use lasers to study thermal runaway (when chemical
+          reactions heat a battery and the extra heat makes those reactions speed up).
         </p>
 
         <div id="research-details" class="expand-content">
+          <h2>Where does the gas come from?</h2>
           <p>
-            Once initiated, thermal runaway is fast, violent, and unforgiving. Temperature rises
-            within seconds, gases are released, materials decompose, and the system quickly outruns
-            any simple safety mechanism. Understanding this process in detail is no longer optional.
-            It is a prerequisite for <em>safe electrification</em>.
+            Start with a single cell (one rechargeable unit in a lithium-ion battery pack). During
+            charging, its electrolyte (a liquid that carries charged lithium atoms) lets those atoms
+            travel from one side of the cell to the other. If the cell overheats, that same liquid
+            can react with the materials around it. Those reactions can release heat faster than it
+            escapes through the casing. The rising temperature speeds them up. The reactions can
+            also produce gas, raising the pressure inside the cell. If the vent opens to relieve
+            that pressure, the gas carries evidence of those reactions out where I can measure it.
           </p>
 
           <figure>
@@ -44,11 +48,11 @@ og_type: "website"
               height="782"
               loading="lazy"
               decoding="async"
-              alt="Abuse scenarios leading to thermal runaway in lithium-ion batteries"
+              alt="Diagram linking damage, overheating, and electrical faults in a cylindrical cell to possible smoke, fire, or explosion"
             >
             <figcaption>
-              Typical mechanical, electrical, and thermal abuse pathways that can initiate thermal
-              runaway in lithium-ion cells.
+              A crushed casing, too much charge, or heat from outside can all set the same loop in
+              motion. The cutaway shows how tightly the layers are wound inside a single cell.
               <span class="citation">
                 Yixin Dai, Aidin Panahi,
                 <em>Thermal runaway process in lithium-ion batteries: A review</em>, Next Energy,
@@ -57,17 +61,15 @@ og_type: "website"
             </figcaption>
           </figure>
 
+          <h2>Which light went missing?</h2>
           <p>
-            At a high level, thermal runaway begins when heat generation inside a cell exceeds its
-            ability to dissipate that heat. The trigger can be mechanical abuse, electrical abuse,
-            or external heating. Internally, it unfolds as a cascade.
-          </p>
-
-          <p>
-            I use laser-based diagnostics to observe thermal runaway as it unfolds, in real time,
-            without physical contact. Lasers allow remote, selective, and extremely fast
-            interrogation of matter. At the core of this approach is <em>spectroscopy</em>.
-            Performed fast enough, this yields time-resolved chemistry, not merely an outcome.
+            The trick is absorption spectroscopy (reading the pattern of light a substance takes out
+            of a beam). A gas molecule can absorb a photon (one packet of light) if it carries just
+            the right energy to lift the molecule one or more rungs up its energy ladder. The
+            spacing of those rungs depends on the molecule. As the laser sweeps through wavelengths
+            (colours of light, including ones our eyes can’t see), the beam dims at the ones a
+            molecule can absorb. The positions of those dips help me identify the gas while it’s
+            still moving.
           </p>
 
           <figure>
@@ -77,17 +79,25 @@ og_type: "website"
               height="779"
               loading="lazy"
               decoding="async"
-              alt="Energy level diagram illustrating absorption and emission spectroscopy"
+              alt="An upward arrow shows a molecule gaining energy from light. A downward arrow shows it giving energy back as light."
             >
             <figcaption>
-              Simplified schematic of absorption and emission processes used in laser-based
-              spectroscopic diagnostics.
+              Each horizontal line marks an energy level (one rung the molecule can occupy). The
+              upward arrow shows absorption. The downward arrow shows emission (the molecule gives
+              off a photon as it drops to a lower rung). A bigger jump needs a photon of higher
+              frequency (more light waves passing each second).
             </figcaption>
           </figure>
 
+          <h2>Did the gas trickle out or arrive in one burst?</h2>
           <p>
-            In short, I am trying to turn a catastrophic event into a measurable, understandable,
-            and ultimately manageable phenomenon.
+            Imagine two cells releasing the same amount of gas. One lets it out slowly. The other
+            releases it in a single puff. A bottle of gas collected after each test could hide that
+            difference. Time-resolved measurements (readings taken fast enough to follow the change)
+            let me watch a gas signal rise, peak, and fade. With colleagues at Lund, I compare those
+            measurements with computer models of a failing cell. Can we predict which gas appears
+            first? How quickly could a hazardous gas build up around the battery? That’s what I want
+            to learn from a little missing light.
           </p>
         </div>
 
