@@ -119,13 +119,17 @@ test("homepage sections lead to the research, games and archive", async ({ page 
 
 test("blocked storage does not break interactions", async ({ page }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(window, "localStorage", {
-      get() {
-        throw new Error("Storage is blocked");
-      },
-    });
+    for (const storage of ["localStorage", "sessionStorage"]) {
+      Object.defineProperty(window, storage, {
+        get() {
+          throw new Error("Storage is blocked");
+        },
+      });
+    }
   });
   await page.goto("/");
+  await page.getByRole("button", { name: "Replay greetings" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Stop greetings" })).toBeVisible();
   await page.getByRole("button", { name: "Decline analytics" }).click();
   await expect(page.locator("#analytics-consent")).toBeHidden();
   await page.locator("#theme-toggle").click();
@@ -134,6 +138,13 @@ test("blocked storage does not break interactions", async ({ page }) => {
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("the homepage keeps its original greeting", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#welcome")).toHaveAccessibleName("Hi, I’m Sameer.");
+    await expect(page.locator(".greeting-hi")).toHaveCSS("opacity", "1");
+    await expect(page.locator(".greeting-replay")).toBeHidden();
+  });
 
   test("navigation and game notes remain readable", async ({ page }) => {
     await page.goto("/games.html");

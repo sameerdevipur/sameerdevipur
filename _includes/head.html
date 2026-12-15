@@ -73,3 +73,6 @@
 <!-- Restore the theme before paint. All interactions can wait for the document. -->
 <script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+{% if page.nav == 'home' %}
+  <script src="{{ '/assets/js/greeting.js' | relative_url }}" defer></script>
+{% endif %}

@@ -1,3 +1,48 @@
+/* Locally hosted Noto subsets for the non-Latin greetings.
+   The Latin greetings and punctuation use the same Newsreader face as “Hi”. */
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/kannada.woff2") format("woff2");
+  unicode-range: U+0C80-0CFF;
+}
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/devanagari.woff2") format("woff2");
+  unicode-range: U+0900-097F;
+}
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/malayalam.woff2") format("woff2");
+  unicode-range: U+0D00-0D7F;
+}
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/tamil.woff2") format("woff2");
+  unicode-range: U+0B80-0BFF;
+}
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/sc.woff2") format("woff2");
+  unicode-range: U+4F60, U+597D;
+}
+
+@font-face {
+  font-family: Greeting;
+  font-weight: 600;
+  src: url("../fonts/greetings/jp.woff2") format("woff2");
+  unicode-range: U+3040-309F;
+}
+
 /* Welcome
    -------------------------------------------------------------------------- */
 
@@ -42,11 +87,87 @@
   content: "·";
 }
 
-.intro h1 {
+.greeting {
+  --greeting-step: 600ms;
+  position: relative;
   margin: 1.4rem 0 1.15rem;
   font-size: clamp(3.5rem, 6.25vw, 5.1rem);
+}
+
+.greeting h1 {
+  font-size: inherit;
   font-weight: 520;
   letter-spacing: -0.036em;
+}
+
+/* Keep the English heading in normal flow. The replay button sits over “Hi,”
+   and borrows a little space from the left gutter for longer greetings. */
+.greeting-replay {
+  position: absolute;
+  top: 0;
+  left: -0.28em;
+  width: 1.55em;
+  height: 1.08em;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.1em;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.08;
+  letter-spacing: normal;
+}
+
+.greeting-replay span {
+  position: absolute;
+  right: 0;
+  width: max-content;
+  font-family: Greeting, var(--display);
+  font-size: 0.75em;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: right center;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .greeting-hi {
+    position: relative;
+    top: 0;
+    transition:
+      opacity 120ms ease,
+      top 120ms ease;
+  }
+
+  .is-playing .greeting-hi {
+    opacity: 0;
+    top: -0.15em;
+  }
+
+  .is-playing .greeting-replay span {
+    animation: greeting-swap calc(var(--greeting-step) * 1.2) ease-in-out;
+    animation-delay: calc(var(--greeting-step) * var(--order));
+  }
+}
+
+/* Each slide overlaps the next by 120 ms for a continuous crossfade. */
+@keyframes greeting-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+
+  16.67%,
+  83.33% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-35%);
+  }
 }
 
 .intro em {
@@ -265,7 +386,7 @@
     max-width: 35rem;
   }
 
-  .intro h1 {
+  .greeting {
     font-size: clamp(2.9rem, 13.5vw, 5rem);
   }
 

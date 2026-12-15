@@ -25,6 +25,7 @@ review the source changes in the Changes tab before committing.
 | What you want to change                                | Where to edit                                       |
 | ------------------------------------------------------ | --------------------------------------------------- |
 | Introduction and photo arrangement                     | `index.html` and `assets/css/home.css`              |
+| Homepage greetings and animation                       | `assets/js/greeting.js` and `assets/css/home.css`   |
 | Section names, links, icons, and homepage descriptions | `_data/sections.yml`                                |
 | Page structure and article headings                    | `_layouts/default.html` and `_layouts/article.html` |
 | Navigation, metadata, footer, analytics preferences    | `_includes/`                                        |
@@ -43,10 +44,14 @@ entries by original publication date. To publish a travel entry, replace the
 placeholder with your writing, remove `noindex: true`, add `last_updated`,
 and set `og_type: "article"`. The diary will list it automatically.
 
-The photos and research diagrams are in `assets/images/`. Newsreader and DM Sans
-are hosted locally with their SIL Open Font Licenses in `assets/fonts/`. The
-favicon and interface icons come from Phosphor Icons 2.1.1. Their MIT license is
-in `assets/icons/LICENSE.txt`.
+The photos and research diagrams are in `assets/images/`. Newsreader, DM Sans,
+and Noto are hosted locally with their SIL Open Font Licenses in `assets/fonts/`.
+The Noto files in `assets/fonts/greetings/` contain only the characters used in
+the greetings. When adding a new greeting, check that its characters are included
+in the corresponding font file and CSS Unicode range.
+
+The favicon and interface icons come from Phosphor Icons 2.1.1. Their MIT license
+is in `assets/icons/LICENSE.txt`.
 
 ## Article dates
 
@@ -72,8 +77,9 @@ npm run validate
 The validation suite checks formatting, JavaScript, CSS, generated HTML, local
 links, fragment IDs, and CSS assets. Playwright checks every page for loading errors
 and horizontal overflow in desktop Chromium and Firefox and mobile Chromium and
-WebKit. Interaction tests cover navigation, the theme, disclosures, storage
-restrictions, JavaScript-disabled reading, and analytics consent.
+WebKit. Interaction tests cover the greeting animation and name position,
+navigation, the theme, disclosures, storage restrictions, JavaScript-disabled
+reading, and analytics consent.
 
 To check deployment in a subdirectory, build a second copy outside the project.
 
