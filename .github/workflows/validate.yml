@@ -31,8 +31,8 @@ jobs:
       - name: Install Node.js dependencies
         run: npm ci
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run repository validation
         run: npm run validate

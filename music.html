@@ -1,57 +1,26 @@
 ---
+layout: default
 title: "Music — Sameer Devipur"
 description: "Music, albums, songs, and essays explored by Sameer Devipur."
-root: ""
 nav: "side-quests"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<a class="back-link" href="{{ '/side-quests.html' | relative_url }}">← Back to Side Quests</a>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<h1>Music</h1>
+<p>
+  A melody can bring back a memory years later. Or it just makes you dance. Or you like it because
+  your brain likes symmetry and rhythm, what do you want from me?
+</p>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
-
-    <main id="main-content">
-      <p>
-        <a class="back-link" href="/side-quests.html"> ← Back to Side Quests </a>
-      </p>
-
-      <h1>Music</h1>
-
-      <p>
-        Music crosses languages, cultures, and borders. A song can communicate something deeply
-        personal even when we do not understand every word, and a melody can carry memories long
-        after it ends. Or it just makes you dance. Or you like it because your brain likes symmetry
-        and rhythm, what do you want from me?
-      </p>
-
-      <p>
-        This section is for the albums, artists, songs, and musical moments that have stayed with
-        me, not as definitive reviews, but as personal reflections on what they express, evoke, and
-        make me think about.
-      </p>
-
-      <section class="side-section">
-        <div class="thinking-grid">
-          <a href="/music/mmatbs.html" class="thinking-card category-card">
-            <h3>Mr. Morale and the Big Steppers</h3>
-            <p>
-              A take on Kendrick Lamar's album, grief, inherited trauma, accountability, healing,
-              and rebuilding your own world.
-            </p>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+<ul class="entry-list">
+  <li>
+    <a href="{{ '/music/mmatbs.html' | relative_url }}">
+      <div>
+        <h2>Mr. Morale &amp; the Big Steppers</h2>
+        <p>On Kendrick Lamar, grief, inherited trauma, and putting your world back together.</p>
+      </div>
+      {% include arrow.html %}
+    </a>
+  </li>
+</ul>

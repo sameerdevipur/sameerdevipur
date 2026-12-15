@@ -1,82 +1,115 @@
 ---
+layout: default
 title: "Sameer Devipur"
-description: "Sameer Devipur is a PhD researcher working on lithium-ion battery thermal runaway, laser diagnostics, and hazardous gas measurement."
-root: ""
+description: "Sameer Devipur is a PhD researcher at Lund University working on lithium-ion battery thermal runaway, laser diagnostics, and hazardous gas measurement."
 nav: "home"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<!-- A short introduction, with Lund time added when JavaScript is available. -->
+<section class="intro" aria-labelledby="welcome">
+  <div class="intro-copy">
+    <p class="location">
+      <span aria-hidden="true" class="icon pin"></span>
+      Lund, Sweden
+      <time id="lund-time" hidden></time>
+    </p>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <h1 id="welcome">Hi, I’m <em>Sameer.</em></h1>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
+    <p>
+      I’m a physics PhD student at <strong>Lund University</strong>. I use lasers to study what
+      happens when lithium-ion batteries fail.
+    </p>
+    <p>
+      Outside the lab, I get lost in video games, build LEGO models, and write about the places I
+      go.
+    </p>
 
-    <main id="main-content">
-      <img
-        src="assets/images/profile.webp"
-        width="432"
-        height="432"
-        alt="Sameer Devipur"
-        class="profile-pic"
-        decoding="async"
-        fetchpriority="high"
-      >
+    <div class="intro-links">
+      <a class="button-primary" href="{{ '/about.html' | relative_url }}">
+        More about me {% include arrow.html %}
+      </a>
+      <a href="{{ '/contact.html' | relative_url }}">
+        <span aria-hidden="true" class="icon envelope"></span>
+        Say hello
+      </a>
+    </div>
+  </div>
 
-      <h1>Hi, I’m Sameer.</h1>
+  <!-- Both photos are from the original site. The prints overlap only in CSS. -->
+  <div class="photos">
+    <img
+      class="landscape"
+      src="{{ '/assets/images/monotony.webp' | relative_url }}"
+      width="900"
+      height="1600"
+      alt="Sunset over a lake"
+    >
+    <img
+      class="portrait"
+      src="{{ '/assets/images/profile.webp' | relative_url }}"
+      width="432"
+      height="432"
+      alt="Sameer Devipur"
+      fetchpriority="high"
+    >
+  </div>
+</section>
 
-      <p>
-        Welcome to my website. This is a small collection of things that I find worth sharing,
-        ranging from my work in Science and Energy Research to notes, experiments, games, and ideas
-        that refuse to stay in my head.
-      </p>
+<!-- Section order, captions, and destinations live in _data/sections.yml. -->
+<section aria-labelledby="explore">
+  <h2 class="section-title" id="explore">Explore</h2>
 
-      <p>
-        I see myself as someone who is constantly curious and mildly allergic to simple answers.
-        Professionally, I am a PhD student in Physics working on Battery Safety and Energy Systems,
-        which mostly means poking complex systems until they reveal how they behave. My academic
-        background is in Chemical Engineering, so I tend to think in terms of processes, materials,
-        and why things fail in interesting ways.
-      </p>
-
-      <p>
-        In my free time, I track game progress, build cool LEGO models, write notes that may or may not turn into proper
-        ideas, take photos of things that catch my eye, and collect fun facts that serve no
-        immediate purpose but feel important anyway. You will find snapshots of what I am working
-        on, informal writing, progress logs, and a few snaps that show the world I see through my
-        eyes.
-      </p>
-
-      <p>
-        Nothing here is meant to be definitive. It is a record of learning, tinkering, and
-        occasionally getting things right for the wrong reasons. This site is less a formal
-        biography and more an honest snapshot of how I think, work, and occasionally overthink.
-      </p>
-
-      <p>
-        If you’re looking for a more polished version of my academic history,
-        <a
-          href="https://www.linkedin.com/in/sameer-v-devipur/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >LinkedIn</a
+  <div class="features">
+    {%- for section in site.data.sections %}
+      <a class="feature feature-{{ section.id }}" href="{{ section.path | relative_url }}">
+        <img
+          class="section-icon"
+          src="{{ '/assets/icons/' | append: section.icon | append: '.svg' | relative_url }}"
+          alt=""
+          width="60"
+          height="60"
         >
-        has that covered.
-      </p>
+        {% include arrow.html %}
+        <h3>{{ section.title }}</h3>
+        <p>{{ section.description }}</p>
+      </a>
+    {%- endfor %}
+  </div>
+</section>
 
-      <p>
-        Oh and by the way, this website is under development... and now that I think about it, it'll
-        always be.
-      </p>
-    </main>
+<!-- Only dated articles appear here. Unwritten trips have no last_updated value. -->
+<section class="recent" aria-labelledby="recent">
+  <h2 class="section-title" id="recent">Recent writing</h2>
 
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+  {%- assign writing = site.pages
+    | where: 'layout', 'article'
+    | where_exp: 'item', 'item.last_updated'
+    | sort: 'last_updated'
+    | reverse
+  %}
+  <ul class="entry-list">
+    {%- for item in writing limit: 3 %}
+      <li>
+        <a href="{{ item.url | relative_url }}">
+          <div>
+            <span class="entry-label">
+              {%- if item.nav == 'travel' -%}
+                Travel Diary
+              {%- elsif item.published_on -%}
+                Blog
+              {%- else -%}
+                Music
+              {%- endif %}
+            </span>
+            <h3>{{ item.heading | escape }}</h3>
+          </div>
+          <time datetime="{{ item.last_updated | date: '%Y-%m-%d' }}"
+            >Updated {{ item.last_updated | date: '%b %-d, %Y' -}}
+          </time>
+          {% include arrow.html %}
+        </a>
+      </li>
+    {%- endfor %}
+  </ul>
+</section>

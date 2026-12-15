@@ -1,7 +1,6 @@
 // Runs in the page head before paint; keep this independent of the deferred site script.
 (function initializeTheme() {
   const root = document.documentElement;
-  root.classList.add("js");
 
   let savedTheme = null;
 

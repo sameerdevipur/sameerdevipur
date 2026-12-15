@@ -1,120 +1,96 @@
 ---
-title: "My Work — Sameer Devipur"
+layout: default
+title: "Lab Notes — Sameer Devipur"
 description: "Sameer Devipur explains how heat builds inside a failing lithium-ion battery and how the light missing from a laser beam can reveal which gases escape."
-root: ""
 nav: "work"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<header class="section-intro">
+  <img
+    class="section-icon"
+    src="{{ '/assets/icons/flask.svg' | relative_url }}"
+    alt=""
+    width="68"
+    height="68"
+  >
+  <h1>Lab Notes</h1>
+</header>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<article>
+  <h2>What escapes from a failing battery?</h2>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
+  <p>
+    How do you tell two invisible gases apart while they’re rushing out of a failing battery? Shine
+    a laser through them and look for the light that goes missing. I’m a physics PhD student at Lund
+    University, and I use lasers to study thermal runaway (when chemical reactions heat a battery
+    and the extra heat makes those reactions speed up).
+  </p>
 
-    <main id="main-content">
-      <article class="featured-card">
-        <h1>My Work</h1>
+  <!-- From cell failure to gas detection -->
+  <h2>Where does the gas come from?</h2>
+  <p>
+    Start with a single cell (one rechargeable unit in a lithium-ion battery pack). During charging,
+    its electrolyte (a liquid that carries charged lithium atoms) lets those atoms travel from one
+    side of the cell to the other. If the cell overheats, that same liquid can react with the
+    materials around it. Those reactions can release heat faster than it escapes through the casing.
+    The rising temperature speeds them up. The reactions can also produce gas, raising the pressure
+    inside the cell. If the vent opens to relieve that pressure, the gas carries evidence of those
+    reactions out where I can measure it.
+  </p>
 
-        <p>
-          How do you tell two invisible gases apart while they’re rushing out of a failing battery?
-          Shine a laser through them and look for the light that goes missing. I’m a physics PhD
-          student at Lund University, and I use lasers to study thermal runaway (when chemical
-          reactions heat a battery and the extra heat makes those reactions speed up).
-        </p>
+  <figure>
+    <img
+      src="{{ '/assets/images/thermal-runaway-abuse.webp' | relative_url }}"
+      width="1384"
+      height="782"
+      loading="lazy"
+      decoding="async"
+      alt="Diagram linking damage, overheating, and electrical faults in a cylindrical cell to possible smoke, fire, or explosion"
+    >
+    <figcaption>
+      A crushed casing, too much charge, or heat from outside can all set the same loop in motion.
+      The cutaway shows how tightly the layers are wound inside a single cell.
+      <span class="citation">
+        Yixin Dai, Aidin Panahi,
+        <em>Thermal runaway process in lithium-ion batteries: A review</em>, Next Energy, 2025.
+      </span>
+    </figcaption>
+  </figure>
 
-        <div id="research-details" class="expand-content">
-          <h2>Where does the gas come from?</h2>
-          <p>
-            Start with a single cell (one rechargeable unit in a lithium-ion battery pack). During
-            charging, its electrolyte (a liquid that carries charged lithium atoms) lets those atoms
-            travel from one side of the cell to the other. If the cell overheats, that same liquid
-            can react with the materials around it. Those reactions can release heat faster than it
-            escapes through the casing. The rising temperature speeds them up. The reactions can
-            also produce gas, raising the pressure inside the cell. If the vent opens to relieve
-            that pressure, the gas carries evidence of those reactions out where I can measure it.
-          </p>
+  <h2>Which light went missing?</h2>
+  <p>
+    The trick is absorption spectroscopy (reading the pattern of light a substance takes out of a
+    beam). A gas molecule can absorb a photon (one packet of light) if it carries just the right
+    energy to lift the molecule one or more rungs up its energy ladder. The spacing of those rungs
+    depends on the molecule. As the laser sweeps through wavelengths (colours of light, including
+    ones our eyes can’t see), the beam dims at the ones a molecule can absorb. The positions of
+    those dips help me identify the gas while it’s still moving.
+  </p>
 
-          <figure>
-            <img
-              src="assets/images/thermal-runaway-abuse.webp"
-              width="1384"
-              height="782"
-              loading="lazy"
-              decoding="async"
-              alt="Diagram linking damage, overheating, and electrical faults in a cylindrical cell to possible smoke, fire, or explosion"
-            >
-            <figcaption>
-              A crushed casing, too much charge, or heat from outside can all set the same loop in
-              motion. The cutaway shows how tightly the layers are wound inside a single cell.
-              <span class="citation">
-                Yixin Dai, Aidin Panahi,
-                <em>Thermal runaway process in lithium-ion batteries: A review</em>, Next Energy,
-                2025.
-              </span>
-            </figcaption>
-          </figure>
+  <figure>
+    <img
+      src="{{ '/assets/images/spectroscopy-energy-levels.webp' | relative_url }}"
+      width="1384"
+      height="779"
+      loading="lazy"
+      decoding="async"
+      alt="An upward arrow shows a molecule gaining energy from light. A downward arrow shows it giving energy back as light."
+    >
+    <figcaption>
+      Each horizontal line marks an energy level (one rung the molecule can occupy). The upward
+      arrow shows absorption. The downward arrow shows emission (the molecule gives off a photon as
+      it drops to a lower rung). A bigger jump needs a photon of higher frequency (more light waves
+      passing each second).
+    </figcaption>
+  </figure>
 
-          <h2>Which light went missing?</h2>
-          <p>
-            The trick is absorption spectroscopy (reading the pattern of light a substance takes out
-            of a beam). A gas molecule can absorb a photon (one packet of light) if it carries just
-            the right energy to lift the molecule one or more rungs up its energy ladder. The
-            spacing of those rungs depends on the molecule. As the laser sweeps through wavelengths
-            (colours of light, including ones our eyes can’t see), the beam dims at the ones a
-            molecule can absorb. The positions of those dips help me identify the gas while it’s
-            still moving.
-          </p>
-
-          <figure>
-            <img
-              src="assets/images/spectroscopy-energy-levels.webp"
-              width="1384"
-              height="779"
-              loading="lazy"
-              decoding="async"
-              alt="An upward arrow shows a molecule gaining energy from light. A downward arrow shows it giving energy back as light."
-            >
-            <figcaption>
-              Each horizontal line marks an energy level (one rung the molecule can occupy). The
-              upward arrow shows absorption. The downward arrow shows emission (the molecule gives
-              off a photon as it drops to a lower rung). A bigger jump needs a photon of higher
-              frequency (more light waves passing each second).
-            </figcaption>
-          </figure>
-
-          <h2>Did the gas trickle out or arrive in one burst?</h2>
-          <p>
-            Imagine two cells releasing the same amount of gas. One lets it out slowly. The other
-            releases it in a single puff. A bottle of gas collected after each test could hide that
-            difference. Time-resolved measurements (readings taken fast enough to follow the change)
-            let me watch a gas signal rise, peak, and fade. With colleagues at Lund, I compare those
-            measurements with computer models of a failing cell. Can we predict which gas appears
-            first? How quickly could a hazardous gas build up around the battery? That’s what I want
-            to learn from a little missing light.
-          </p>
-        </div>
-
-        <div class="read-more-align-right">
-          <button
-            type="button"
-            class="read-more-btn"
-            aria-expanded="false"
-            aria-controls="research-details"
-          >
-            Read more
-          </button>
-        </div>
-      </article>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+  <h2>Did the gas trickle out or arrive in one burst?</h2>
+  <p>
+    Imagine two cells releasing the same amount of gas. One lets it out slowly. The other releases
+    it in a single puff. A bottle of gas collected after each test could hide that difference.
+    Time-resolved measurements (readings taken fast enough to follow the change) let me watch a gas
+    signal rise, peak, and fade. With colleagues at Lund, I compare those measurements with computer
+    models of a failing cell. Can we predict which gas appears first? How quickly could a hazardous
+    gas build up around the battery? That’s what I want to learn from a little missing light.
+  </p>
+</article>

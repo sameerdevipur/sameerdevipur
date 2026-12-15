@@ -6,39 +6,47 @@ footer, and analytics consent.
 
 ## Local development
 
-Prerequisites:
-
-- Ruby and Bundler
-- Node.js 22 or newer
-
-Install dependencies:
+Use Ruby 3.3 or 3.4 with Bundler 4 and Node.js 22 or newer. From the project
+folder in VS Code, install the dependencies and start a local preview.
 
 ```sh
 bundle install
-npm install
-npx playwright install chromium
-```
-
-Start the local site:
-
-```sh
+npm ci
+npx playwright install chromium firefox webkit
 bundle exec jekyll serve
 ```
 
-Open `http://127.0.0.1:4000`.
+Open [the local site](http://127.0.0.1:4000/). Edit the source files in the
+project folder. Jekyll regenerates `_site/` each time you build. In GitHub Desktop,
+review the source changes in the Changes tab before committing.
 
-## Repository structure
+## Editing the site
 
-- `_includes/`: shared head metadata, navigation, footer, and consent UI.
-- `assets/css/style.css`: tokens, base rules, components, and responsive styles.
-- `assets/js/theme-init.js`: guarded, synchronous theme initialization.
-- `assets/js/site.js`: theme toggle, disclosures, and consent-gated analytics.
-- `blog/` and `countries/`: article and travel pages.
-- `tests/`: browser regression tests.
+| What you want to change                                | Where to edit                                       |
+| ------------------------------------------------------ | --------------------------------------------------- |
+| Introduction and photo arrangement                     | `index.html` and `assets/css/home.css`              |
+| Section names, links, icons, and homepage descriptions | `_data/sections.yml`                                |
+| Page structure and article headings                    | `_layouts/default.html` and `_layouts/article.html` |
+| Navigation, metadata, footer, analytics preferences    | `_includes/`                                        |
+| Fonts, colours, controls, navigation, shared lists     | `assets/css/style.css`                              |
+| Articles, research figures, and games                  | `assets/css/reading.css`                            |
+| Startup theme and interactive controls                 | `assets/js/theme-init.js` and `assets/js/site.js`   |
 
-Each page declares front matter for its title, description, navigation state, root
-path, social type, and optional `noindex` behavior. Use `page.root` for local links
-so the site works on both the custom domain and a GitHub Pages project path.
+Use `layout: default` for standalone pages. For a new essay, copy an existing
+article from `blog/`, `countries/`, or `music/`. Set its title, description,
+heading, navigation section, and dates. The layout adds navigation and the date
+line. Use the Jekyll `relative_url` filter for local URLs, for example
+`{{ '/work.html' | relative_url }}`.
+
+The homepage shows the three most recently updated articles. The blog lists
+entries by original publication date. To publish a travel entry, replace the
+placeholder with your writing, remove `noindex: true`, add `last_updated`,
+and set `og_type: "article"`. The diary will list it automatically.
+
+The photos and research diagrams are in `assets/images/`. Newsreader and DM Sans
+are hosted locally with their SIL Open Font Licenses in `assets/fonts/`. The
+favicon and interface icons come from Phosphor Icons 2.1.1. Their MIT license is
+in `assets/icons/LICENSE.txt`.
 
 ## Article dates
 
@@ -55,17 +63,27 @@ Unwritten placeholders remain undated.
 
 ## Quality checks
 
-Run all checks:
+Run all checks from the repository root.
 
 ```sh
 npm run validate
 ```
 
 The validation suite checks formatting, JavaScript, CSS, generated HTML, local
-links, accessibility-related interaction behavior, responsive overflow, and the
-consent boundary around Google Analytics.
+links, fragment IDs, and CSS assets. Playwright checks every page for loading errors
+and horizontal overflow in desktop Chromium and Firefox and mobile Chromium and
+WebKit. Interaction tests cover navigation, the theme, disclosures, storage
+restrictions, JavaScript-disabled reading, and analytics consent.
 
-Format files:
+To check deployment in a subdirectory, build a second copy outside the project.
+
+```sh
+preview=$(mktemp -d)
+bundle exec jekyll build --baseurl /sample --destination "$preview"
+node tools/check-links.mjs "$preview" /sample/
+```
+
+Run the formatter after editing.
 
 ```sh
 npm run format

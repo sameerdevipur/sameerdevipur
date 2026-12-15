@@ -1,0 +1,176 @@
+/* Interior pages and long-form reading
+   -------------------------------------------------------------------------- */
+
+.reading {
+  max-width: 44rem;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(1.06rem, 1.5vw, 1.17rem);
+  line-height: 1.78;
+}
+
+.reading > * + *,
+.expand-content > * + *,
+.reading article > * + * {
+  margin-top: 1.25rem;
+}
+
+.reading :is(p, figure) + h2,
+.reading .entry-list + h2,
+.side-section {
+  margin-top: 2.7rem;
+}
+
+.section-intro,
+.article-heading {
+  padding-bottom: 1.7rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.section-intro {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.section-intro .section-icon {
+  width: clamp(3rem, 8vw, 4.25rem);
+}
+
+.profile-pic {
+  width: clamp(4.2rem, 10vw, 6rem);
+  border-radius: 50%;
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.3rem;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.reading .entry-list {
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+}
+
+.drafts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  padding: 0;
+  font-size: 1rem;
+  list-style: none;
+}
+
+.drafts a {
+  display: inline-block;
+  padding-block: 0.45rem;
+}
+
+.aside {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Research figures and essay photography */
+
+.reading figure,
+.post-image {
+  margin-block: 2rem;
+}
+
+.reading figure img,
+.post-image {
+  border-radius: 0.8rem;
+  margin-inline: auto;
+}
+
+.post-image {
+  width: min(100%, 22rem);
+}
+
+figcaption {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.citation {
+  display: block;
+  margin-top: 0.6rem;
+}
+
+blockquote,
+.mechanic,
+.privacy-status {
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--blue);
+  background: var(--lab);
+}
+
+/* Each game has its own independent disclosure. */
+
+.game-list {
+  margin-top: 1.25rem;
+}
+
+.game-entry {
+  padding-block: 1.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.game-entry .article-meta {
+  margin-top: 0.25rem;
+}
+
+.game-meta {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.read-more-btn {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  margin-top: 0.6rem;
+  color: var(--blue);
+  font-size: 1rem;
+}
+
+.read-more-btn::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  content: "";
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.read-more-btn[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+@media (width < 30rem) {
+  .section-intro {
+    flex-direction: column;
+    align-items: start;
+  }
+}

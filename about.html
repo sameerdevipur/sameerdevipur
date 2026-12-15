@@ -1,57 +1,48 @@
 ---
-title: "About Me"
+layout: default
+title: "About Me — Sameer Devipur"
 description: "About Sameer Devipur, a chemical engineer and PhD researcher at Lund University studying battery safety and laser diagnostics."
-root: ""
-nav: "home"
+nav: "about"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<header class="section-intro">
+  <img
+    src="{{ '/assets/images/profile.webp' | relative_url }}"
+    alt="Sameer Devipur"
+    class="profile-pic"
+    width="120"
+    height="120"
+  >
+  <h1>About me</h1>
+</header>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<p>
+  I see myself as someone who is constantly curious and mildly allergic to simple answers.
+  Professionally, I am a PhD student in Physics working on Battery Safety and Energy Systems, which
+  mostly means poking complex systems until they reveal how they behave.
+</p>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
+<p>
+  My academic background is in Chemical Engineering, so I tend to think in terms of processes,
+  materials, and why things fail in interesting ways. In my free time, I track game progress, build
+  LEGO models, write notes that may or may not turn into proper ideas, take photos of things that
+  catch my eye, and collect fun facts that serve no immediate purpose but feel important anyway.
+</p>
 
-    <main id="main-content">
-      <h1>About Me</h1>
+<p>
+  This site is less a formal biography and more an honest snapshot of how I think, work, and
+  occasionally overthink.
+</p>
 
-      <p>
-        I see myself as someone who is constantly curious and mildly allergic to simple answers.
-        Professionally, I am a PhD student in Physics working on Battery Safety and Energy Systems,
-        which mostly means poking complex systems until they reveal how they behave.
-      </p>
+<p>
+  If you’re looking for a more polished version of my academic history,
+  <a
+    href="https://www.linkedin.com/in/sameer-v-devipur/"
+    target="_blank"
+    rel="noopener noreferrer"
+    >LinkedIn</a
+  >
+  has that covered.
+</p>
 
-      <p>
-        My academic background is in Chemical Engineering, so I tend to think in terms of processes,
-        materials, and why things fail in interesting ways. In my free time, I track game progress,
-        write notes that may or may not turn into proper ideas, take photos of things that catch my
-        eye, and collect fun facts that serve no immediate purpose but feel important anyway.
-      </p>
-
-      <p>
-        This site is less a formal biography and more an honest snapshot of how I think, work, and
-        occasionally overthink.
-      </p>
-
-      <p>
-        If you’re looking for a more polished version of my academic history,
-        <a
-          href="https://www.linkedin.com/in/sameer-v-devipur/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >LinkedIn</a
-        >
-        has that covered.
-      </p>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+<p>Oh, and this website is under development. Now that I think about it, it always will be.</p>

@@ -27,6 +27,41 @@ function removePreference(key) {
   }
 }
 
+// Navigation and display preferences
+// ---------------------------------------------------------------------------
+
+function initializeMenu() {
+  const button = document.querySelector("#menu-toggle");
+  const nav = button.closest("nav");
+  const mobile = window.matchMedia("(max-width: 58rem)");
+
+  function closeMenu() {
+    button.setAttribute("aria-expanded", "false");
+  }
+
+  button.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  nav.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      button.focus();
+    }
+  });
+
+  // Do not reopen an old menu after rotating the device.
+  mobile.addEventListener("change", closeMenu);
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target)) closeMenu();
+  });
+  button.hidden = false;
+}
+
 function initializeThemeToggle() {
   const root = document.documentElement;
   const toggle = document.querySelector("#theme-toggle");
@@ -49,36 +84,54 @@ function initializeThemeToggle() {
   });
 
   updateToggle();
+  toggle.hidden = false;
 }
 
+// Keep Lund time independent of the visitor’s locale and daylight saving rules.
+function initializeClock() {
+  const clock = document.querySelector("#lund-time");
+  if (!clock) return;
+
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Stockholm",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  function tick() {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = time.format(now);
+    clock.hidden = false;
+    window.setTimeout(tick, 60000 - (now.getTime() % 60000));
+  }
+
+  tick();
+}
+
+// Game notes stay readable if scripts are disabled or fail to load.
 function initializeDisclosures() {
-  document.querySelectorAll(".read-more-btn").forEach((button, index) => {
-    const card = button.closest(".featured-card, .thinking-card");
-    const panel = card?.querySelector(".expand-content");
+  document.querySelectorAll(".game-entry").forEach((entry, index) => {
+    const button = entry.querySelector(".read-more-btn");
+    const panel = entry.querySelector(".expand-content");
+    if (!button || !panel) return;
 
-    if (!card || !panel) {
-      return;
-    }
-
-    // Give each button a stable panel reference for assistive technology.
-    const panelId = panel.id || `disclosure-panel-${index + 1}`;
-    panel.id = panelId;
+    panel.id = `game-details-${index + 1}`;
     panel.hidden = true;
-    button.type = "button";
-    button.setAttribute("aria-controls", panelId);
+    button.setAttribute("aria-controls", panel.id);
     button.setAttribute("aria-expanded", "false");
+    button.hidden = false;
 
     button.addEventListener("click", () => {
-      const isExpanded = button.getAttribute("aria-expanded") === "true";
-      const nextExpanded = !isExpanded;
-
-      button.setAttribute("aria-expanded", String(nextExpanded));
-      button.textContent = nextExpanded ? "Read less" : "Read more";
-      panel.hidden = !nextExpanded;
-      card.classList.toggle("expanded", nextExpanded);
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", String(!panel.hidden));
+      button.textContent = panel.hidden ? "Read more" : "Read less";
     });
   });
 }
+
+// Analytics and consent
+// ---------------------------------------------------------------------------
 
 function prepareConsentMode() {
   // Queue the default consent settings before requesting the analytics script.
@@ -99,7 +152,9 @@ function prepareConsentMode() {
 }
 
 function loadAnalytics() {
+  window[`ga-disable-${ANALYTICS_ID}`] = false;
   if (document.querySelector(`script[data-analytics-id="${ANALYTICS_ID}"]`)) {
+    window.gtag("consent", "update", { analytics_storage: "granted" });
     return;
   }
 
@@ -120,6 +175,7 @@ function loadAnalytics() {
 }
 
 function disableAnalytics() {
+  window[`ga-disable-${ANALYTICS_ID}`] = true;
   if (typeof window.gtag === "function") {
     window.gtag("consent", "update", {
       ad_storage: "denied",
@@ -130,7 +186,15 @@ function disableAnalytics() {
   }
 
   // Try both host-only cookies and cookies set explicitly for this hostname.
-  document.cookie.split(";").forEach((cookie) => {
+  let cookies;
+  try {
+    cookies = document.cookie;
+  } catch {
+    // Browsers that block cookies can also throw when reading them.
+    return;
+  }
+
+  cookies.split(";").forEach((cookie) => {
     const name = cookie.split("=")[0].trim();
 
     if (name === "_ga" || name.startsWith("_ga_")) {
@@ -146,6 +210,9 @@ function initializeAnalyticsConsent() {
   const resetButton = document.querySelector("[data-reset-consent]");
   const globalPrivacyControl = navigator.globalPrivacyControl === true;
   let preference = readPreference(CONSENT_KEY);
+
+  if (status) status.hidden = false;
+  if (resetButton) resetButton.hidden = globalPrivacyControl;
 
   // The browser's privacy signal takes precedence over a saved opt-in.
   if (globalPrivacyControl && preference !== "denied") {
@@ -204,13 +271,16 @@ function initializeAnalyticsConsent() {
     preference = null;
     updateStatus();
     showBanner();
+    banner?.querySelector("button")?.focus();
   });
 
   updateStatus();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initializeMenu();
   initializeThemeToggle();
   initializeDisclosures();
   initializeAnalyticsConsent();
+  initializeClock();
 });

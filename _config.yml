@@ -7,6 +7,9 @@ timezone: Europe/Stockholm
 
 # Keep development tools and dependency files out of the published site.
 exclude:
+  - eslint.config.js
+  - stylelint.config.js
+  - playwright-report
   - Gemfile
   - Gemfile.lock
   - node_modules

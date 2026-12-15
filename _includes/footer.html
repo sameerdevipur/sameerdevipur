@@ -1,6 +1,9 @@
 <footer class="site-footer">
-  <p>
-    <span>&copy; {{ 'now' | date: '%Y' }} Sameer Devipur</span>
-    <a href="{{ page.root }}privacy.html">Privacy &amp; analytics</a>
-  </p>
+  <span>&copy; {{ 'now' | date: '%Y' }} Sameer Devipur</span>
+
+  <nav aria-label="Footer">
+    <a href="{{ '/about.html' | relative_url }}">About me</a>
+    <a href="{{ '/contact.html' | relative_url }}">Contact</a>
+    <a href="{{ '/privacy.html' | relative_url }}">Privacy &amp; analytics</a>
+  </nav>
 </footer>

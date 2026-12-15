@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% if page.nav == 'travel' -%}
+  <a class="back-link" href="{{ '/travel.html' | relative_url }}">← Back to Travel Diary</a>
+{% elsif page.published_on -%}
+  <a class="back-link" href="{{ '/blog.html' | relative_url }}">← Back to Blog</a>
+{% else -%}
+  <a class="back-link" href="{{ '/music.html' | relative_url }}">← Back to Music</a>
+{% endif %}
+
+<article>
+  <header class="article-heading">
+    <h1>{{ page.heading | escape }}</h1>
+    {%- include article-dates.html %}
+  </header>
+
+  {{ content }}
+</article>

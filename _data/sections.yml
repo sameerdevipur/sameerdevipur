@@ -1,0 +1,18 @@
+# The order here sets the navigation order and the three homepage features.
+- id: work
+  title: Lab Notes
+  path: /work.html
+  icon: flask
+  description: Battery safety, laser diagnostics, and what happens when cells fail.
+
+- id: side-quests
+  title: Side Quests
+  path: /side-quests.html
+  icon: game-controller
+  description: Games I’ve played, albums on repeat, and essays from my old blog.
+
+- id: travel
+  title: Travel Diary
+  path: /travel.html
+  icon: airplane-tilt
+  description: Places I’ve lived, trips I’ve taken, and the details that stuck with me.

@@ -1,46 +1,53 @@
-<nav class="site-nav" aria-label="Primary navigation">
-  <a
-    href="{{ page.root }}index.html"
-    {% if page.nav == 'home' %}
-      aria-current="page"
-    {% endif %}
-    >Hi!</a
-  >
-  <a
-    href="{{ page.root }}work.html"
-    {% if page.nav == 'work' %}
-      aria-current="page"
-    {% endif %}
-    >Lab Notes</a
-  >
-  <a
-    href="{{ page.root }}side-quests.html"
-    {% if page.nav == 'side-quests' %}
-      aria-current="page"
-    {% endif %}
-    >Side Quests</a
-  >
-  <a
-    href="{{ page.root }}travel.html"
-    {% if page.nav == 'travel' %}
-      aria-current="page"
-    {% endif %}
-    >Travel Diary</a
-  >
-  <a
-    href="{{ page.root }}contact.html"
-    {% if page.nav == 'contact' %}
-      aria-current="page"
-    {% endif %}
-    >Say Hello!</a
-  >
+<header id="site-header">
+  <nav aria-label="Primary navigation" class="site-nav">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/favicon.svg' | relative_url }}" width="43" height="43" alt="">
+      Sameer Devipur
+    </a>
 
-  <button
-    id="theme-toggle"
-    type="button"
-    aria-label="Switch to dark theme"
-    aria-pressed="false"
-  >
-    <span aria-hidden="true">Theme</span>
-  </button>
-</nav>
+    <!-- Leave navigation expanded until the mobile menu is ready to respond. -->
+    <button id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>
+      Menu
+      <span class="icon menu" aria-hidden="true"></span>
+    </button>
+
+    <div id="nav-links">
+      <a
+        href="{{ '/' | relative_url }}"
+        {%- if page.nav == 'home' %}
+          aria-current="page"
+        {%- endif %}
+        >Home</a
+      >
+
+      {%- for section in site.data.sections %}
+        <a
+          href="{{ section.path | relative_url }}"
+          {%- if page.nav == section.id %}
+            aria-current="{% if section.path == page.url %}page{% else %}true{% endif %}"
+          {%- endif %}
+        >
+          {{ section.title }}
+        </a>
+      {%- endfor %}
+
+      <a
+        href="{{ '/contact.html' | relative_url }}"
+        {%- if page.nav == 'contact' %}
+          aria-current="page"
+        {%- endif %}
+        >Say Hello</a
+      >
+    </div>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to dark theme"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="icon theme" aria-hidden="true"></span>
+    </button>
+  </nav>
+</header>

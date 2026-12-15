@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 for (const path of ["/", "/music/mmatbs.html"]) {
@@ -42,12 +43,104 @@ test("disclosures expose state and content accessibly", async ({ page }) => {
   await expect(page.locator(`#${panelId}`)).toBeHidden();
 });
 
-test("pages have no horizontal overflow at the active viewport", async ({ page }) => {
-  for (const path of ["/", "/work.html", "/blog.html", "/games.html", "/travel.html"]) {
-    await page.goto(path);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(overflow, `${path} should not overflow horizontally`).toBe(false);
+// Follow the generated site so future articles get the same coverage automatically.
+test("every page loads its assets and fits the viewport", async ({ page }) => {
+  test.setTimeout(90000);
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (response.status() >= 400) errors.push(response.url());
+  });
+  page.on("requestfailed", (request) => errors.push(request.url()));
+
+  const pages = readdirSync("_site", { recursive: true }).filter((file) => file.endsWith(".html"));
+  expect(pages).toContain("index.html");
+
+  for (const file of pages) {
+    await page.goto("/" + file);
+    await expect(page.locator("main h1"), file).toHaveCount(1);
+
+    const overflow = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return document.documentElement.scrollWidth > document.documentElement.clientWidth;
+    });
+    expect(overflow, file).toBe(false);
   }
+
+  expect(errors).toEqual([]);
+});
+
+test("navigation opens on small screens and preserves the theme across pages", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#theme-toggle").click();
+  const menu = page.locator("#menu-toggle");
+  const travel = page.locator("#nav-links").getByRole("link", { name: "Travel Diary" });
+
+  if (page.viewportSize().width <= 928) {
+    await expect(travel).toBeHidden();
+    await menu.click();
+    await expect(travel).toBeVisible();
+    await travel.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(travel).toBeHidden();
+    await menu.click();
+  }
+
+  await travel.click();
+  await expect(page).toHaveURL(/travel\.html$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator(".entry-list").getByRole("link", { name: /Japan/ }).click();
+  await expect(page.getByRole("heading", { name: "Japan" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to Travel Diary" }).click();
+  await expect(page).toHaveURL(/travel\.html$/);
+});
+
+test("homepage sections lead to the research, games and archive", async ({ page }) => {
+  await page.goto("/");
+  await page
+    .locator(".features")
+    .getByRole("link", { name: /Lab Notes/ })
+    .click();
+  await expect(page.locator("figure")).toHaveCount(2);
+  await expect(page.getByText("Which light went missing?")).toBeVisible();
+
+  await page.locator(".brand").click();
+  await page
+    .locator(".features")
+    .getByRole("link", { name: /Side Quests/ })
+    .click();
+  await page.getByRole("link", { name: /Games Open worlds/ }).click();
+  await expect(page.locator(".game-entry").first()).toBeVisible();
+  await page.locator(".back-link").click();
+  await page.getByRole("link", { name: /Blog archive/ }).click();
+  await page.locator(".entry-list a").first().click();
+  await expect(page.locator(".article-meta time")).toHaveCount(2);
+});
+
+test("blocked storage does not break interactions", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new Error("Storage is blocked");
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline analytics" }).click();
+  await expect(page.locator("#analytics-consent")).toBeHidden();
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("navigation and game notes remain readable", async ({ page }) => {
+    await page.goto("/games.html");
+    await expect(page.locator("#nav-links")).toBeVisible();
+    await expect(page.locator("#theme-toggle")).toBeHidden();
+    await expect(page.locator(".expand-content").first()).toBeVisible();
+    await expect(page.locator(".read-more-btn").first()).toBeHidden();
+    await expect(page.locator("#analytics-consent")).toBeHidden();
+  });
 });

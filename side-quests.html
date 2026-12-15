@@ -1,70 +1,54 @@
 ---
+layout: default
 title: "Side Quests — Sameer Devipur"
-description: "Games, creative experiments, and other side quests explored by Sameer Devipur beyond the laboratory."
-root: ""
+description: "Games, music, and the original blog archives from Sameer Devipur’s life outside the laboratory."
 nav: "side-quests"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<header class="section-intro">
+  <img
+    class="section-icon"
+    src="{{ '/assets/icons/game-controller.svg' | relative_url }}"
+    alt=""
+    width="68"
+    height="68"
+  >
+  <h1>Side Quests</h1>
+</header>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<p>
+  These are the things I end up thinking about long after the credits roll, the album ends, or I’ve
+  closed the last tab. Sometimes I even write them down.
+</p>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
+<ul class="entry-list">
+  <li>
+    <a href="{{ '/games.html' | relative_url }}">
+      <div>
+        <h2>Games</h2>
+        <p>Open worlds, stories, and game mechanics worth stealing.</p>
+      </div>
+      {% include arrow.html %}
+    </a>
+  </li>
+  <li>
+    <a href="{{ '/music.html' | relative_url }}">
+      <div>
+        <h2>Music</h2>
+        <p>Albums on repeat and the stories I hear in them.</p>
+      </div>
+      {% include arrow.html %}
+    </a>
+  </li>
+  <li>
+    <a href="{{ '/blog.html' | relative_url }}">
+      <div>
+        <h2>Blog archive</h2>
+        <p>My early writing on physics, the universe, and everyday life.</p>
+      </div>
+      {% include arrow.html %}
+    </a>
+  </li>
+</ul>
 
-    <main id="main-content">
-      <h1>Side quests</h1>
-
-      <p>
-        Research is only one part of life. Side quests are where everything else lives. Games,
-        films, music, podcasts, random rabbit holes, and the kinds of things that quietly occupy
-        attention long after the serious work is done.
-      </p>
-
-      <p>
-        This section is less structured than the rest of the site. Think of it as a map of
-        curiosities, distractions, obsessions, and cultural detours that have been worth the time.
-      </p>
-
-      <section class="side-section">
-        <h2>Categories</h2>
-
-        <div class="thinking-grid">
-          <a href="/games.html" class="thinking-card category-card">
-            <h3>Games</h3>
-            <p>Open worlds, narratives, mechanics, nostalgia, and opinions nobody asked for.</p>
-          </a>
-
-          <article class="thinking-card">
-            <h3>Movies</h3>
-            <p>Coming soon.</p>
-          </article>
-
-          <a href="/music.html" class="thinking-card category-card">
-            <h3>Music</h3>
-            <p>Dissecting songs, albums, production, and the stories behind the music.</p>
-          </a>
-
-          <article class="thinking-card">
-            <h3>Podcasts</h3>
-            <p>Coming soon.</p>
-          </article>
-
-          <a href="/blog.html" class="thinking-card category-card">
-            <h3>Old-blog</h3>
-            <p>Browse my archived writing, older essays, and ideas from the original blog.</p>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+<p class="aside">I’m saving a spot here for movies and podcasts, too.</p>

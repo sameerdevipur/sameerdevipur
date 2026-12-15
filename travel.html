@@ -1,53 +1,53 @@
 ---
+layout: default
 title: "Travel Diary — Sameer Devipur"
-description: "Travel notes and observations from places Sameer Devipur has lived in or visited, including India, Sweden, and Denmark."
-root: ""
+description: "Travel notes and observations from places Sameer Devipur has lived in or visited, including India, Sweden, Japan, and Denmark."
 nav: "travel"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
+<header class="section-intro">
+  <img
+    class="section-icon"
+    src="{{ '/assets/icons/airplane-tilt.svg' | relative_url }}"
+    alt=""
+    width="68"
+    height="68"
+  >
+  <h1>Travel Diary</h1>
+</header>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<p>
+  I grew up in India and moved to Sweden in 2022. These are the things I notice when I’m away from
+  home, and the things I only noticed about home once I’d left.
+</p>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
+<!-- Adding a date and removing noindex moves a trip into the published list. -->
+{% assign trips = site.pages | where: 'layout', 'article' | where: 'nav', 'travel' %}
+{% assign diaries = trips
+  | where_exp: 'trip', 'trip.last_updated'
+  | sort: 'last_updated'
+  | reverse
+%}
+<ul class="entry-list">
+  {%- for trip in diaries %}
+    <li>
+      <a href="{{ trip.url | relative_url }}">
+        <h2>{{ trip.heading | escape }}</h2>
+        <time datetime="{{ trip.last_updated | date: '%Y-%m-%d' }}"
+          >Updated {{ trip.last_updated | date: '%b %-d, %Y' -}}
+        </time>
+        {% include arrow.html %}
+      </a>
+    </li>
+  {%- endfor %}
+</ul>
 
-    <main id="main-content">
-      <h1>Travel diary</h1>
-
-      <p>
-        This page is a collection of trips, short detours, and snapshots taken along the way. Some
-        are from planned travel, others from moments that simply felt worth capturing.
-      </p>
-
-      <p>
-        Together, they form a quiet record of places I have passed through and the way they looked
-        to me at the time. No guides, no reviews, just fragments of movement and observation.
-      </p>
-
-      <div class="country-container">
-        <a href="countries/india.html" class="country-btn">India</a>
-        <a href="countries/sweden.html" class="country-btn">Sweden</a>
-        <a href="countries/japan.html" class="country-btn">Japan</a>
-        <a href="countries/france.html" class="country-btn">France</a>
-        <a href="countries/denmark.html" class="country-btn">Denmark</a>
-        <a href="countries/norway.html" class="country-btn">Norway</a>
-        <a href="countries/usa.html" class="country-btn">USA</a>
-        <a href="countries/finland.html" class="country-btn">Finland</a>
-        <a href="countries/poland.html" class="country-btn">Poland</a>
-        <a href="countries/czech.html" class="country-btn">Czech Republic</a>
-        <a href="countries/nepal.html" class="country-btn">Nepal</a>
-        <a href="countries/future.html" class="country-btn">Upcoming Travel</a>
-      </div>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+<h2>Still to write</h2>
+{% assign drafts = trips | where: 'noindex', true | sort: 'heading' %}
+<ul class="drafts">
+  {%- for trip in drafts %}
+    <li>
+      <a href="{{ trip.url | relative_url }}">{{ trip.heading | escape }}</a>
+    </li>
+  {%- endfor %}
+</ul>

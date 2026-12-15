@@ -1,116 +1,38 @@
 ---
+layout: default
 title: "Blog — Sameer Devipur"
 description: "Essays by Sameer Devipur about time, physics, the universe, gravity, pulsars, quantum theory, and everyday life."
-root: ""
-nav: "blog"
+nav: "side-quests"
 og_type: "website"
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    {% include head.html %}
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="back-link" href="{{ '/side-quests.html' | relative_url }}">← Back to Side Quests</a>
 
-    <header id="site-header">
-      {% include header.html %}
-    </header>
-    <main id="main-content">
-      <p>
-        <a class="back-link" href="/side-quests.html"> ← Back to Side Quests </a>
-      </p>
+<h1>Blog archive</h1>
+<p>
+  A couple of friends and I started
+  <a href="https://thedopplerdude.blogspot.com" target="_blank" rel="noopener noreferrer"
+    >The Doppler Dude</a
+  >
+  as a writing experiment. I’ve kept my posts here with their original publication dates. Head to
+  the original blog for Anagha’s and Rohan’s pieces, too.
+</p>
 
-      <h1>Blog</h1>
-      <p>
-        I used to write short articles and fun stories on
-        <a
-          href="https://thedopplerdude.blogspot.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          >thedopplerdude.blogspot.com</a
-        >, which started as a team writing experiment with a couple of friends and slowly turned
-        into a place for ideas that did not quite fit anywhere else.
-      </p>
-      <p>
-        Some of the articles written by me on that blog have been copied and archived here, along
-        with their original publication dates. For the complete collection and to read excellent
-        pieces by Anagha and Rohan, visiting the original blog is strongly recommended.
-      </p>
-      <p>
-        At the moment, this page is in a quiet phase, thanks to me going through a writer's block.
-        The intention, however, is still very much alive.
-      </p>
-      <p>
-        Someday this space will fill up again with unfiltered thoughts, half-formed ideas, and
-        observations that feel worth writing down, even if they are not fully polished.
-      </p>
-
-      <div class="blog-list">
-        <a href="blog/whatistime.html" class="blog-card">
-          <span class="blog-card-title">What Is Time?</span>
-          <time class="blog-card-date" datetime="2018-07-21">Originally posted: July 21, 2018</time>
-        </a>
-
-        <a href="blog/gravity.html" class="blog-card">
-          <span class="blog-card-title">Gravity</span>
-          <time class="blog-card-date" datetime="2018-08-02"
-            >Originally posted: August 2, 2018</time
-          >
-        </a>
-
-        <a href="blog/quantum-atom.html" class="blog-card">
-          <span class="blog-card-title">Quantum-Atom</span>
-          <time class="blog-card-date" datetime="2018-10-16"
-            >Originally posted: October 16, 2018</time
-          >
-        </a>
-
-        <a href="blog/speed-of-light.html" class="blog-card">
-          <span class="blog-card-title">The Speed of Light</span>
-          <time class="blog-card-date" datetime="2018-11-08"
-            >Originally posted: November 8, 2018</time
-          >
-        </a>
-
-        <a href="blog/our-universe-1.html" class="blog-card">
-          <span class="blog-card-title">Our Universe — Part 1</span>
-          <time class="blog-card-date" datetime="2018-11-22"
-            >Originally posted: November 22, 2018</time
-          >
-        </a>
-
-        <a href="blog/our-universe-2.html" class="blog-card">
-          <span class="blog-card-title">Our Universe — Part 2</span>
-          <time class="blog-card-date" datetime="2018-12-24"
-            >Originally posted: December 24, 2018</time
-          >
-        </a>
-
-        <a href="blog/pulsars.html" class="blog-card">
-          <span class="blog-card-title">Pulsars</span>
-          <time class="blog-card-date" datetime="2019-01-01"
-            >Originally posted: January 1, 2019</time
-          >
-        </a>
-
-        <a href="blog/funny-thing-time.html" class="blog-card">
-          <span class="blog-card-title">Funny Thing, Time.</span>
-          <time class="blog-card-date" datetime="2020-09-11"
-            >Originally posted: September 11, 2020</time
-          >
-        </a>
-
-        <a href="blog/monotony.html" class="blog-card">
-          <span class="blog-card-title">Monotony</span>
-          <time class="blog-card-date" datetime="2023-04-24"
-            >Originally posted: April 24, 2023</time
-          >
-        </a>
-      </div>
-    </main>
-
-    {% include footer.html %}
-    {% include consent-banner.html %}
-  </body>
-</html>
+<!-- Publication dates keep the archive in order even when an essay is revised. -->
+{% assign posts = site.pages
+  | where_exp: 'item', 'item.published_on'
+  | sort: 'published_on'
+  | reverse
+%}
+<ul class="entry-list">
+  {%- for post in posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <h2>{{ post.heading | escape }}</h2>
+        <time datetime="{{ post.published_on | date: '%Y-%m-%d' }}">
+          {{- post.published_on | date: '%b %-d, %Y' -}}
+        </time>
+        {% include arrow.html %}
+      </a>
+    </li>
+  {%- endfor %}
+</ul>

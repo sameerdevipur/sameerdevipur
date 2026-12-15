@@ -1,15 +1,18 @@
-{%- assign article_updated = include.updated | default: page.last_updated -%}
-{%- if article_updated %}
+{% assign updated = include.updated | default: page.last_updated -%}
+{% if updated -%}
   <p class="article-meta">
     {%- if page.published_on %}
-      Original post date:
-      <time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">
-        {{- page.published_on | date: '%B %-d, %Y' -}}</time
-      ><br>
+      <span>
+        Originally posted
+        <time datetime="{{ page.published_on | date: '%Y-%m-%d' }}">
+          {{ page.published_on | date: '%B %-d, %Y' }}
+        </time>
+      </span>
     {%- endif %}
-    Last updated:
-    <time datetime="{{ article_updated | date: '%Y-%m-%d' }}">
-      {{- article_updated | date: '%B %-d, %Y' -}}
-    </time>
+
+    <span>
+      Updated
+      <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: '%B %-d, %Y' }}</time>
+    </span>
   </p>
-{%- endif %}
+{% endif %}
