@@ -131,6 +131,11 @@
   white-space: nowrap;
 }
 
+/* Give Safari room to draw the lower loop in “ಸ್ಕಾ” during the slide. */
+.greeting-replay span:lang(kn) {
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .greeting-hi {
     position: relative;
