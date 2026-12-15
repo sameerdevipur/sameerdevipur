@@ -2,6 +2,7 @@ Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 Copyright 2012 Google Inc. All Rights Reserved.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

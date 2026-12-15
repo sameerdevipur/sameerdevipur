@@ -60,6 +60,7 @@ test("the full greeting cycle fits beside a stationary name and only autoplays o
     "नमस्ते,",
     "നമസ്കാരം,",
     "வணக்கம்,",
+    "నమస్కారం,",
     "Tjena,",
     "你好,",
     "こんにちは,",
