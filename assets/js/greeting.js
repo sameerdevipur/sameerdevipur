@@ -2,6 +2,11 @@
 // Only the visual overlay cycles, with each word tagged for its own script.
 (function initializeGreeting() {
   const greeting = document.querySelector(".greeting");
+
+  // An older cached stylesheet has no animation rules. Keep the static heading
+  // and leave autoplay available for the next load with the matching CSS.
+  if (!greeting || !window.getComputedStyle(greeting).getPropertyValue("--greeting-step")) return;
+
   const button = greeting.querySelector("button");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sessionKey = "greeting-played";

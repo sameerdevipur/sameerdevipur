@@ -1,5 +1,26 @@
 import { expect, test } from "@playwright/test";
 
+test("a stale stylesheet leaves the heading static until the next successful load", async ({
+  page,
+}) => {
+  // Simulate the previous homepage styles, before the greeting overlay existed.
+  const stylesheet = "**/assets/css/home.css*";
+  await page.route(stylesheet, (route) =>
+    route.fulfill({ contentType: "text/css", body: ".intro h1 { font-weight: 520; }" }),
+  );
+  await page.goto("/");
+  const button = page.locator(".greeting-replay");
+  await expect(button).toBeHidden();
+  await expect(button.locator("span")).toHaveCount(0);
+  await expect(page.locator("#welcome")).toHaveAccessibleName("Hi, I’m Sameer.");
+  await expect(page.locator(".greeting-hi")).toHaveCSS("opacity", "1");
+
+  await page.unroute(stylesheet);
+  await page.reload();
+  await expect(button).toHaveAccessibleName("Stop greetings");
+  await expect(page.locator(".greeting-hi")).toHaveCSS("opacity", "0");
+});
+
 test("the full greeting cycle fits beside a stationary name and only autoplays once", async ({
   page,
 }) => {
